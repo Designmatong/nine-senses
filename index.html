@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九感 - 以诗为引，以心为镜</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 启动界面 -->
+        <div id="splash-screen" class="splash-screen">
+            <div class="splash-content">
+                <div class="splash-moon">🌙</div>
+                <h1 class="splash-title">九感</h1>
+                <p class="splash-subtitle">以诗为引，以心为镜</p>
+                <div class="splash-loading">
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主界面 -->
+        <div id="main-screen" class="main-screen hidden">
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="logo-moon">🌙</span>
+                        <span class="logo-text">九感</span>
+                    </div>
+                    <p class="header-subtitle">以诗为引，以心为镜</p>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- 今日签文 -->
+                <div class="daily-sign" id="daily-sign">
+                    <div class="sign-card">
+                        <div class="sign-icon">📜</div>
+                        <h3 class="sign-title">今日签文</h3>
+                        <p class="sign-text" id="daily-sign-text">点击获取今日签文</p>
+                        <button class="sign-button" id="get-sign-btn">求签</button>
+                    </div>
+                </div>
+
+                <!-- 问卦区域 -->
+                <div class="question-area" id="question-area">
+                    <div class="question-card">
+                        <div class="question-icon">🔮</div>
+                        <h3 class="question-title">问卦解惑</h3>
+                        <div class="question-input-wrapper">
+                            <textarea
+                                id="question-input"
+                                class="question-input"
+                                placeholder="说出你的困惑，九感为你解惑..."
+                                rows="3"
+                            ></textarea>
+                            <button class="question-submit" id="submit-question-btn">
+                                <span class="submit-icon">✨</span>
+                                <span class="submit-text">问卦</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 历史记录 -->
+                <div class="history-area" id="history-area">
+                    <div class="history-header">
+                        <h3 class="history-title">📜 历史签文</h3>
+                        <button class="history-clear" id="clear-history-btn">清空</button>
+                    </div>
+                    <div class="history-list" id="history-list">
+                        <!-- 历史记录将在这里动态生成 -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- 结果模态框 -->
+            <div class="modal hidden" id="result-modal">
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div class="modal-icon">🌙</div>
+                        <h2 class="modal-title">九感解惑</h2>
+                    </div>
+                    <div class="modal-body" id="result-content">
+                        <!-- 结果将在这里显示 -->
+                    </div>
+                    <div class="modal-footer">
+                        <button class="modal-close" id="close-modal-btn">收下签文</button>
+                        <button class="modal-share" id="share-modal-btn">分享</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="utils/storage.js"></script>
+    <script src="modules/divination/zhouyi.js"></script>
+    <script src="modules/divination/tarot.js"></script>
+    <script src="modules/divination/constellation.js"></script>
+    <script src="modules/analysis/analyzer.js"></script>
+    <script src="modules/privacy/privacy.js"></script>
+    <script src="components/chat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

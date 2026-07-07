@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九感 - 测试页面</title>
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f5f0 0%, #faf8f5 100%);
+            color: #1a1a1a;
+        }
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .test-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-left: 4px solid #d4a853;
+            background: #faf8f5;
+        }
+        .test-item h3 {
+            margin-top: 0;
+            color: #4a4a4a;
+        }
+        .test-result {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            background: #1a1a1a;
+            color: #f5f5f0;
+        }
+        .success { border-left-color: #5a7a5a; }
+        .warning { border-left-color: #d4a853; }
+        .error { border-left-color: #c94040; }
+        button {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        button:hover {
+            background: #2d2d2d;
+        }
+        .nav {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .nav a {
+            color: #d4a853;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌙 九感 - 测试页面</h1>
+
+    <div class="test-section">
+        <h2>模块加载测试</h2>
+
+        <div class="test-item success" id="storage-test">
+            <h3>📦 Storage 模块</h3>
+            <div class="test-result" id="storage-result">测试中...</div>
+        </div>
+
+        <div class="test-item success" id="zhouyi-test">
+            <h3>🔮 周易模块</h3>
+            <div class="test-result" id="zhouyi-result">测试中...</div>
+        </div>
+
+        <div class="test-item success" id="tarot-test">
+            <h3>🃏 塔罗模块</h3>
+            <div class="test-result" id="tarot-result">测试中...</div>
+        </div>
+
+        <div class="test-item success" id="constellation-test">
+            <h3>⭐ 星座模块</h3>
+            <div class="test-result" id="constellation-result">测试中...</div>
+        </div>
+
+        <div class="test-item success" id="analyzer-test">
+            <h3>🧠 分析模块</h3>
+            <div class="test-result" id="analyzer-result">测试中...</div>
+        </div>
+
+        <div class="test-item success" id="privacy-test">
+            <h3>🔒 隐私模块</h3>
+            <div class="test-result" id="privacy-result">测试中...</div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>功能测试</h2>
+
+        <div class="test-item">
+            <h3>每日签文</h3>
+            <button onclick="testDailySign()">测试求签</button>
+            <div class="test-result" id="daily-sign-result">点击按钮测试</div>
+        </div>
+
+        <div class="test-item">
+            <h3>问卦功能</h3>
+            <input type="text" id="test-question" placeholder="输入测试问题" value="我最近在考虑要不要换工作" style="width: 70%; padding: 8px; margin-right: 10px;">
+            <button onclick="testQuestion()">测试问卦</button>
+            <div class="test-result" id="question-result">点击按钮测试</div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">返回首页</a>
+        <a href="javascript:location.reload()">刷新测试</a>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="utils/storage.js"></script>
+    <script src="modules/divination/zhouyi.js"></script>
+    <script src="modules/divination/tarot.js"></script>
+    <script src="modules/divination/constellation.js"></script>
+    <script src="modules/analysis/analyzer.js"></script>
+    <script src="modules/privacy/privacy.js"></script>
+
+    <script>
+        // 测试Storage模块
+        function testStorage() {
+            const result = document.getElementById('storage-result');
+            try {
+                Storage.set('test', { value: 'test' });
+                const data = Storage.get('test');
+                Storage.remove('test');
+                result.textContent = '✅ Storage模块加载成功\n测试数据: ' + JSON.stringify(data);
+                result.parentElement.className = 'test-item success';
+            } catch (error) {
+                result.textContent = '❌ Storage模块加载失败: ' + error.message;
+                result.parentElement.className = 'test-item error';
+            }
+        }
+
+        // 测试周易模块
+        function testZhouyi() {
+            const result = document.getElementById('zhouyi-result');
+            try {
+                const sign = Zhouyi.generateSign('测试问题');
+                result.textContent = '✅ 周易模块加载成功\n生成签文: ' + sign.title + ' - ' + sign.fortune;
+                result.parentElement.className = 'test-item success';
+            } catch (error) {
+                result.textContent = '❌ 周易模块加载失败: ' + error.message;
+                result.parentElement.className = 'test-item error';
+            }
+        }
+
+        // 测试塔罗模块
+        function testTarot() {
+            const result = document.getElementById('tarot-result');
+            try {
+                const sign = Tarot.generateSign('测试问题');
+                result.textContent = '✅ 塔罗模块加载成功\n生成签文: ' + sign.name + ' - ' + sign.fortune;
+                result.parentElement.className = 'test-item success';
+            } catch (error) {
+                result.textContent = '❌ 塔罗模块加载失败: ' + error.message;
+                result.parentElement.className = 'test-item error';
+            }
+        }
+
+        // 测试星座模块
+        function testConstellation() {
+            const result = document.getElementById('constellation-result');
+            try {
+                const sign = Constellation.generateSign('测试问题');
+                result.textContent = '✅ 星座模块加载成功\n生成签文: ' + sign.name + ' - ' + sign.fortune;
+                result.parentElement.className = 'test-item success';
+            } catch (error) {
+                result.textContent = '❌ 星座模块加载失败: ' + error.message;
+                result.parentElement.className = 'test-item error';
+            }
+        }
+
+        // 测试分析模块
+        function testAnalyzer() {
+            const result = document.getElementById('analyzer-result');
+            try {
+                const analysis = Analyzer.analyzeAndGenerate('我最近在考虑要不要换工作');
+                result.textContent = '✅ 分析模块加载成功\n问题类型: ' + analysis.questionType + '\n玄学系统: ' + analysis.divinationSystem;
+                result.parentElement.className = 'test-item success';
+            } catch (error) {
+                result.textContent = '❌ 分析模块加载失败: ' + error.message;
+                result.parentElement.className = 'test-item error';
+            }
+        }
+
+        // 测试隐私模块
+        function testPrivacy() {
+            const result = document.getElementById('privacy-result');
+            try {
+                const support = Privacy.getPrivacySupportStatus();
+                result.textContent = '✅ 隐私模块加载成功\n支持状态: ' + JSON.stringify(support, null, 2);
+                result.parentElement.className = 'test-item success';
+            } catch (error) {
+                result.textContent = '❌ 隐私模块加载失败: ' + error.message;
+                result.parentElement.className = 'test-item error';
+            }
+        }
+
+        // 测试每日签文
+        function testDailySign() {
+            const result = document.getElementById('daily-sign-result');
+            try {
+                const systems = ['zhouyi', 'tarot', 'constellation'];
+                const system = systems[Math.floor(Math.random() * systems.length)];
+
+                let sign;
+                switch (system) {
+                    case 'zhouyi':
+                        sign = Zhouyi.generateSign();
+                        break;
+                    case 'tarot':
+                        sign = Tarot.generateSign();
+                        break;
+                    case 'constellation':
+                        sign = Constellation.generateSign();
+                        break;
+                }
+
+                result.textContent = '✅ 每日签文生成成功\n系统: ' + system + '\n签文: ' + JSON.stringify(sign, null, 2);
+            } catch (error) {
+                result.textContent = '❌ 每日签文生成失败: ' + error.message;
+            }
+        }
+
+        // 测试问卦功能
+        function testQuestion() {
+            const result = document.getElementById('question-result');
+            const question = document.getElementById('test-question').value;
+
+            if (!question) {
+                result.textContent = '❌ 请输入问题';
+                return;
+            }
+
+            try {
+                const analysis = Analyzer.analyzeAndGenerate(question);
+                result.textContent = '✅ 问卦功能测试成功\n问题: ' + question + '\n分析结果: ' + JSON.stringify(analysis, null, 2);
+            } catch (error) {
+                result.textContent = '❌ 问卦功能测试失败: ' + error.message;
+            }
+        }
+
+        // 页面加载时运行所有测试
+        window.onload = function() {
+            testStorage();
+            testZhouyi();
+            testTarot();
+            testConstellation();
+            testAnalyzer();
+            testPrivacy();
+        };
+    </script>
+</body>
+</html>

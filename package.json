@@ -1,0 +1,27 @@
+{
+  "name": "nine-senses",
+  "version": "1.0.0",
+  "description": "九感 - 以诗为引，以心为镜",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080 || npx serve -p 8080",
+    "dev": "npx live-server --port=8080",
+    "build": "echo 'No build step needed'"
+  },
+  "keywords": [
+    "ai",
+    "divination",
+    "zhouyi",
+    "tarot",
+    "constellation",
+    "chinese",
+    "eastern-aesthetics"
+  ],
+  "author": "Nine Senses Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/nine-senses"
+  },
+  "homepage": "https://github.com/your-username/nine-senses#readme"
+}
